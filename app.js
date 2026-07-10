@@ -803,9 +803,21 @@ function renderTopicDetails(topic) {
                 <h3 class="section-title"><i class="fa-solid fa-list-check"></i> Table of Contents (TOC)</h3>
                 <div class="timeline">
                     ${topic.syllabus.map((item, idx) => `
-                        <div class="timeline-item">
-                            <h4 class="timeline-title">${idx + 1}. ${item.title}</h4>
-                            <p class="timeline-desc">${item.desc}</p>
+                        <div class="timeline-item" id="chapter-${idx}">
+                            <div class="timeline-content-wrapper">
+                                <h4 class="timeline-title">${idx + 1}. ${item.title}</h4>
+                                <p class="timeline-desc">${item.desc}</p>
+                                <button class="load-notes-btn" onclick="toggleChapterNotes('${topic.id}', ${idx})">
+                                    <i class="fa-solid fa-book-open"></i> Read Study Notes
+                                </button>
+                            </div>
+                            <div class="chapter-accordion" id="accordion-${idx}">
+                                <div class="markdown-body" id="notes-content-${idx}">
+                                    <div style="display:flex; align-items:center; gap:8px; color:var(--text-muted);">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Loading notes...
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     `).join('')}
                 </div>
@@ -846,6 +858,91 @@ function renderTopicDetails(topic) {
             ${codeHTML}
         </div>
     `;
+}
+
+// Cache for storing fetched and parsed chapter notes
+const loadedNotesCache = {};
+
+async function toggleChapterNotes(topicId, index) {
+    const accordion = document.getElementById(`accordion-${index}`);
+    const notesContent = document.getElementById(`notes-content-${index}`);
+    const itemContainer = document.getElementById(`chapter-${index}`);
+    const button = itemContainer.querySelector('.load-notes-btn');
+    
+    // Toggle accordion state
+    if (accordion.classList.contains('open')) {
+        accordion.classList.remove('open');
+        button.innerHTML = `<i class="fa-solid fa-book-open"></i> Read Study Notes`;
+        return;
+    }
+    
+    // Open accordion
+    accordion.classList.add('open');
+    button.innerHTML = `<i class="fa-solid fa-chevron-up"></i> Hide Notes`;
+    
+    const cacheKey = `${topicId}-${index}`;
+    if (loadedNotesCache[cacheKey]) {
+        notesContent.innerHTML = loadedNotesCache[cacheKey];
+        return;
+    }
+    
+    const topic = topicsData.find(t => t.id === topicId);
+    const chapter = topic.syllabus[index];
+    
+    // Dynamic Path Derivation
+    let chapterPath = chapter.path;
+    if (!chapterPath) {
+        const titleClean = chapter.title.toLowerCase();
+        if (titleClean.includes('basics') || titleClean.includes('fundamental') || titleClean.includes('setup') || titleClean.includes('syntax') || titleClean.includes('first')) {
+            chapterPath = `${topic.githubPath}/Basics/README.md`;
+        } else if (titleClean.includes('advanced') || titleClean.includes('oop') || titleClean.includes('class')) {
+            chapterPath = `${topic.githubPath}/Advanced/README.md`;
+        } else if (titleClean.includes('intermediate')) {
+            chapterPath = `${topic.githubPath}/Intermediate/README.md`;
+        } else {
+            chapterPath = `${topic.githubPath}/README.md`;
+        }
+    }
+    
+    try {
+        // Fetch target file
+        let response = await fetch(chapterPath);
+        if (!response.ok) {
+            // Fallback to parent directory README
+            response = await fetch(`${topic.githubPath}/README.md`);
+        }
+        
+        if (!response.ok) {
+            throw new Error("Notes file not found");
+        }
+        
+        const markdown = await response.text();
+        const htmlContent = marked.parse(markdown);
+        loadedNotesCache[cacheKey] = htmlContent;
+        notesContent.innerHTML = htmlContent;
+    } catch (err) {
+        // Ultimate fallback layout
+        const placeholderHTML = `
+            <div style="border-left: 4px solid var(--primary); padding-left:14px; margin: 4px 0;">
+                <h4 style="margin: 0 0 8px 0; color:var(--primary); font-weight:700;"><i class="fa-solid fa-graduation-cap"></i> ${chapter.title} Notes</h4>
+                <p style="margin-bottom:12px;">${chapter.desc}</p>
+                <h5 style="margin:12px 0 6px 0; font-weight:700; color:var(--text-primary);">🎯 Core Study Areas</h5>
+                <ul style="padding-left:20px; margin-bottom:12px;">
+                    <li><strong>Fundamentals & Setup</strong>: Explore runtime configuration, compiler paths, package variables, and core execution layers.</li>
+                    <li><strong>Syntax Patterns</strong>: Practice variables declaration, logic flows, iterations, and control branches.</li>
+                    <li><strong>Standard Execution</strong>: Compile and debug first programs logging parameters.</li>
+                </ul>
+                <div class="code-panel" style="margin-top:14px; background:#06070d; border:1px solid var(--card-border);">
+                    <div class="code-header" style="background: rgba(255,255,255,0.02); padding: 8px 12px; border-bottom:1px solid var(--card-border);">
+                        <span style="font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-code"></i> Reference Snippet</span>
+                    </div>
+                    <pre style="margin:0; padding:12px; font-family:var(--font-mono); font-size:13px; color:#e2e8f0; overflow-x:auto;">${topic.codeSnippet || '// Execute program and test configurations'}</pre>
+                </div>
+            </div>
+        `;
+        loadedNotesCache[cacheKey] = placeholderHTML;
+        notesContent.innerHTML = placeholderHTML;
+    }
 }
 
 // 7. Render Landing View

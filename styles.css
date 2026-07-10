@@ -724,3 +724,133 @@ body {
         padding: 0 16px;
     }
 }
+
+/* ==========================================================================
+   Interactive Markdown Accordion & Rendered Guide Styles
+   ========================================================================== */
+.timeline-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.load-notes-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+    transition: var(--transition-smooth);
+    user-select: none;
+}
+
+.load-notes-btn:hover {
+    background: rgba(0, 242, 254, 0.08);
+    border-color: var(--primary);
+}
+
+.chapter-accordion {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out, padding 0.3s ease-out;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 0 solid var(--card-border);
+}
+
+.chapter-accordion.open {
+    max-height: 1200px;
+    opacity: 1;
+    padding: 18px;
+    margin-top: 10px;
+    border-width: 1px;
+    overflow-y: auto;
+}
+
+body.light-mode .chapter-accordion {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Rendered Markdown Typography */
+.markdown-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.markdown-body h1, 
+.markdown-body h2, 
+.markdown-body h3, 
+.markdown-body h4 {
+    color: var(--text-primary);
+    margin: 20px 0 10px 0;
+    font-weight: 600;
+}
+
+.markdown-body h1 {
+    font-size: 20px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 6px;
+}
+
+.markdown-body h2 { font-size: 18px; }
+.markdown-body h3 { font-size: 15px; }
+
+.markdown-body p {
+    margin-bottom: 12px;
+}
+
+.markdown-body ul, 
+.markdown-body ol {
+    padding-left: 20px;
+    margin-bottom: 12px;
+}
+
+.markdown-body li {
+    margin-bottom: 4px;
+}
+
+.markdown-body code {
+    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--primary);
+}
+
+body.light-mode .markdown-body code {
+    background: rgba(15, 23, 42, 0.05);
+}
+
+.markdown-body pre {
+    background: #06070d;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 14px;
+    border: 1px solid var(--card-border);
+}
+
+.markdown-body pre code {
+    background: none;
+    padding: 0;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.markdown-body blockquote {
+    border-left: 4px solid var(--primary);
+    padding-left: 16px;
+    color: var(--text-muted);
+    margin: 12px 0;
+    font-style: italic;
+}
