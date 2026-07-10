@@ -1,0 +1,70 @@
+# CodeLab Gitignore
+
+# System Files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# IDE / Editor Settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.agents/
+.gemini/
+
+# Python Virtual Environments & Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+
+# Node / JS Dependencies & Builds
+node_modules/
+dist/
+build/
+.npm
+*.tsbuildinfo
+
+# C / C++ Compiled Outputs
+*.o
+*.obj
+*.out
+*.exe
+*.dSYM/
+build/
+bin/
+
+# Java Compilation
+*.class
+*.jar
+*.war
+*.ear
+target/
+.gradle/
+
+# Go Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# Rust Compiled Targets
+target/
+Cargo.lock
+
+# Terraform / Infrastructure Configs
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Docker Outputs
+.docker/

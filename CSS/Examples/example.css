@@ -1,0 +1,12 @@
+/* Box Model and Typography */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.container {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin-bottom: 12px;
+}

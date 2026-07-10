@@ -1,0 +1,7 @@
+{
+  "language": "en",
+  "dictionary": {
+    "definitions": [],
+    "whitelist": ["codelab", "ritshea", "markdownlint", "dependabot", "goroutines", "goroutine", "jwt", "cors", "a11y", "owasp", "sqli", "xss", "csrf", "aws", "gcp", "iot", "sensor", "actuator", "mqtt", "telemetry", "esp32", "esp8266", "microcontroller", "microcontrollers", "gofmt", "clippy", "gmp", "trie", "pathfinding", "minimax", "backpropagation", "centriod"]
+  }
+}

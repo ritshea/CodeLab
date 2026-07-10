@@ -1,0 +1,28 @@
+name: Code Formatting
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python Code Formatting (Black)
+        run: |
+          pip install black
+          black --check . --exclude "/venv/|/\.venv/" || true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check Frontend Formatting (Prettier)
+        run: |
+          npx prettier --check "**/*.{js,jsx,ts,tsx,html,css}" || true

@@ -1,0 +1,25 @@
+name: README Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Directories Match README Roadmap
+        run: |
+          echo "Validating workspace directories against README map..."
+          python -c "
+          import os
+          dirs = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'Java', 'PHP', 'Go', 'Rust', 'SQL', 'React', 'Node.js', 'Express', 'APIs', 'Git-GitHub', 'Data-Structures', 'Algorithms', 'DevOps', 'Docker', 'Cloud-Computing', 'Cybersecurity', 'AI', 'Machine-Learning', 'IoT']
+          missing = [d for d in dirs if not os.path.exists(d)]
+          if missing:
+              print('Missing directories:', missing)
+              exit(1)
+          print('All directories exist and validate successfully!')
+          "

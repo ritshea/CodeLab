@@ -1,0 +1,21 @@
+# GitHub Codeowners Configuration
+# Assigns reviewers automatically for pull requests.
+
+# Root files, workflows, and issue templates
+*                       @ritshea
+
+# Language directories
+/Python/                @ritshea
+/JavaScript/            @ritshea
+/TypeScript/            @ritshea
+/C++/                   @ritshea
+/C/                     @ritshea
+/Java/                  @ritshea
+/Go/                    @ritshea
+/Rust/                  @ritshea
+/HTML/                  @ritshea
+/CSS/                   @ritshea
+/React/                 @ritshea
+/Node.js/               @ritshea
+/Express/               @ritshea
+/IoT/                   @ritshea
