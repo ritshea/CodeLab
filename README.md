@@ -44,6 +44,8 @@ This workspace is organized systematically by technology, concept, and language.
 | [SQL](./SQL) | Relational database design, queries, and optimization. |
 | [APIs](./APIs) | RESTful API design, GraphQL, and integration methodologies. |
 | [GraphQL](./GraphQL) | Modern API query language and schema definitions. |
+| [Operating Systems](./Operating-Systems) | Kernel architectures, process scheduling, memory paging, and system calls. |
+| [RTOS](./RTOS) | Real-time kernels, priority preemptive scheduling, semaphores, and mutexes. |
 | [Git & GitHub](./Git-GitHub) | Version control practices, branch management, and repository setup. |
 
 ### 🛠️ Tooling & Infrastructure
@@ -62,6 +64,14 @@ This workspace is organized systematically by technology, concept, and language.
 | [AI](./AI) | Artificial Intelligence search states, knowledge bases, and expert rules. |
 | [Machine Learning](./Machine-Learning) | Supervised/Unsupervised models, regression, and neural networks. |
 | [Internet of Things (IoT)](./IoT) | Microcontrollers, electronics prototyping, local protocols, and telemetry. |
+
+### 📱 Device & Software Platforms
+| Platform | Directory | Description |
+| :--- | :--- | :--- |
+| **Desktop Development** | [Desktop-Development](./Desktop-Development) | PC software development for Windows (.NET/C#), macOS (Swift), and Linux (Qt). |
+| **Mobile Development** | [Mobile-Development](./Mobile-Development) | Native (Kotlin, Swift) and cross-platform (Flutter, React Native) mobile app systems. |
+| **Wearables** | [Wearables](./Wearables) | Software development for smartwatches (Wear OS, watchOS) and constrained devices. |
+| **Smart TV** | [SmartTV-Development](./SmartTV-Development) | Large-screen applications (Android TV, Tizen OS, webOS). |
 
 ---
 
