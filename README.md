@@ -20,6 +20,12 @@ This workspace is organized systematically by technology, concept, and language.
 | **Go** | [Go](./Go) | Concurrency, backend systems, and cloud-native applications. |
 | **Rust** | [Rust](./Rust) | Memory safety, systems programming, and modern web assembly. |
 | **PHP** | [PHP](./PHP) | Server-side web development and modern frameworks. |
+| **R** | [R](./R) | Statistical computing, data analysis, and graphical plots. |
+| **Ruby** | [Ruby](./Ruby) | Object-oriented scripting and web development (Rails). |
+| **Scala** | [Scala](./Scala) | Object-functional JVM development and big data engines. |
+| **Haskell** | [Haskell](./Haskell) | Purely functional, statically typed programming. |
+| **Julia** | [Julia](./Julia) | Numerical analysis and high-performance scientific computing. |
+| **Assembly** | [Assembly](./Assembly) | Low-level CPU instruction sets (x86_64, ARM). |
 
 ### 🌐 Frontend & Frameworks
 | Technology | Directory | Description |
@@ -37,6 +43,7 @@ This workspace is organized systematically by technology, concept, and language.
 | [Data Structures](./Data-Structures) | Implementation of arrays, lists, trees, graphs, and hashes. |
 | [SQL](./SQL) | Relational database design, queries, and optimization. |
 | [APIs](./APIs) | RESTful API design, GraphQL, and integration methodologies. |
+| [GraphQL](./GraphQL) | Modern API query language and schema definitions. |
 | [Git & GitHub](./Git-GitHub) | Version control practices, branch management, and repository setup. |
 
 ### 🛠️ Tooling & Infrastructure
@@ -46,6 +53,8 @@ This workspace is organized systematically by technology, concept, and language.
 | [Docker](./Docker) | Containerization tool to build, package, and deploy applications. |
 | [Cloud Computing](./Cloud-Computing) | Virtual hosting, storage, Serverless pipelines, and IAM. |
 | [Cybersecurity](./Cybersecurity) | Threat assessments, OWASP Top 10 vulnerabilities, and security. |
+| [Shell Scripting](./Shell-Scripting) | Terminal automation scripts (Bash, PowerShell, Zsh). |
+| [Web Servers](./Web-Servers) | Server admin, reverse proxies, and load balancers. |
 
 ### 🤖 Intelligent Systems & Hardware
 | Directory | Description |
