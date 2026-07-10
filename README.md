@@ -26,6 +26,8 @@ This workspace is organized systematically by technology, concept, and language.
 | **Haskell** | [Haskell](./Haskell) | Purely functional, statically typed programming. |
 | **Julia** | [Julia](./Julia) | Numerical analysis and high-performance scientific computing. |
 | **Assembly** | [Assembly](./Assembly) | Low-level CPU instruction sets (x86_64, ARM). |
+| **C#** | [C#](./CSharp) | Multi-paradigm OS-neutral language for Windows (.NET) and Unity game engines. |
+| **Objective-C** | [Objective-C](./Objective-C) | Dynamic messaging extensions to C for macOS and iOS libraries. |
 
 ### 🌐 Frontend & Frameworks
 | Technology | Directory | Description |
