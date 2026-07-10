@@ -10,14 +10,14 @@ const topicsData = [
         name: "Python",
         category: "Programming Languages",
         icon: "fa-brands fa-python",
-        desc: "High-level scripting language focused on code readability and simplicity. Excellent for automation, data science, and web backends.",
+        desc: "High-level programming language focused on code readability. Widely used in automation, AI, and backend web systems.",
         githubPath: "Python",
         syllabus: [
-            { title: "01 Basics & Types", desc: "Variables, primitive types, operators, and basic user inputs." },
-            { title: "02 Control Flow", desc: "If-else statements, range loops, and list comprehensions." },
-            { title: "03 Functions & Lambdas", desc: "Scope, variadic arguments, mapping decorators, and closures." },
-            { title: "04 Data Structures", desc: "Slices, lists, dictionaries, tuples, sets, and collections." },
-            { title: "05 Object-Oriented (OOP)", desc: "Classes, encapsulation, class inheritance, and custom dunder methods." }
+            { title: "01 Basics & Primitive Types", desc: "Variables, mathematical calculations, typecasting, and dynamic formatting." },
+            { title: "02 Control Flow structures", desc: "Boolean logical statements, range loops, break/continue filters, and list comprehensions." },
+            { title: "03 Function declarations", desc: "Local scopes, positional/keyword arguments, lambda expressions, and decorators." },
+            { title: "04 Data structures in memory", desc: "Slicing, dictionaries, set mathematical intersections, and collection counters." },
+            { title: "05 Object-Oriented patterns", desc: "Class constructors, data encapsulation, inheritance overwrites, and dunder methods." }
         ],
         codeSnippet: `def memoize(fn):\n    cache = {}\n    def helper(*args):\n        if args not in cache:\n            cache[args] = fn(*args)\n        return cache[args]\n    return helper`
     },
@@ -26,24 +26,25 @@ const topicsData = [
         name: "JavaScript",
         category: "Programming Languages",
         icon: "fa-brands fa-js",
-        desc: "The universal programming language of the web. Powers client-side browser features and server-side runtimes.",
+        desc: "Universal dynamic scripting language powering browser functionality and server environments.",
         githubPath: "JavaScript",
         syllabus: [
-            { title: "Language Basics", desc: "Variables (let, const), types, truthy/falsy logic." },
-            { title: "Async Control Flow", desc: "Callbacks, Promises, async/await syntaxes." },
-            { title: "DOM Manipulation", desc: "Dynamic page elements, document selectors, event listeners." }
-        ]
+            { title: "01 Basics & ES6 Variables", desc: "Scoped variables (let, const), types, logical operators, and loops." },
+            { title: "02 Async Control Flows", desc: "Handling async loops via callbacks, promises, and async/await wrappers." },
+            { title: "03 DOM Manipulations", desc: "Document selectors, element generation, class updates, and event listeners." }
+        ],
+        codeSnippet: `// Promise syntax example\nconst fetchData = () => new Promise((resolve) => {\n    setTimeout(() => resolve("Telemetries Loaded"), 1000);\n});`
     },
     {
         id: "typescript",
         name: "TypeScript",
         category: "Programming Languages",
         icon: "fa-solid fa-code-branch",
-        desc: "A strongly typed superset of JavaScript that compiles to plain JavaScript, enabling robust large-scale web apps.",
+        desc: "A strongly typed superset of JavaScript compiling to clean standard JavaScript for scalable web apps.",
         githubPath: "TypeScript",
         syllabus: [
-            { title: "Static Typing", desc: "Interfaces, Union types, Enums, Type declarations." },
-            { title: "Generics", desc: "Building reusable, type-safe functions and structures." }
+            { title: "01 Static Typing Systems", desc: "Type declarations, interfaces, unions, intersections, and enums." },
+            { title: "02 Generic Declarations", desc: "Designing reusable, type-safe functions, classes, and abstractions." }
         ]
     },
     {
@@ -51,12 +52,12 @@ const topicsData = [
         name: "C#",
         category: "Programming Languages",
         icon: "fa-solid fa-hashtag",
-        desc: "Microsoft's multi-paradigm object-oriented language for Windows desktop development, .NET Core backends, and Unity game engines.",
+        desc: "Microsoft's multi-paradigm object-oriented language for Windows apps, .NET networks, and Unity game engines.",
         githubPath: "CSharp",
         syllabus: [
-            { title: ".NET Core Ecosystem", desc: "Configuring applications, compilation, and dependency injection." },
-            { title: "LINQ Queries", desc: "Filtering and selecting data collections in syntax queries." },
-            { title: "Asynchronous TPL", desc: "Threading control blocks using async, await, and Task systems." }
+            { title: "01 Language Fundamentals", desc: "Classes, structs, records, interfaces, and namespaces." },
+            { title: "02 LINQ Collection Queries", desc: "Performing functional query selections and groupings over collections." },
+            { title: "03 Asynchronous TPL", desc: "Designing multi-threaded task completions using async and await." }
         ]
     },
     {
@@ -64,11 +65,11 @@ const topicsData = [
         name: "Swift",
         category: "Programming Languages",
         icon: "fa-brands fa-swift",
-        desc: "Apple's modern, safe, and fast compiled programming language for iOS, macOS, watchOS, and tvOS apps.",
+        desc: "Apple's compiled language for iOS, macOS, watchOS, and tvOS applications.",
         githubPath: "Swift",
         syllabus: [
-            { title: "Optionables", desc: "Safe nil handling via optional binding (if let, guard)." },
-            { title: "SwiftUI UI Rendering", desc: "Declarative UI layout design with live state bindings." }
+            { title: "01 Optionals & Bindings", desc: "Handling optional values safely using if-let, guard, and nil-coalescing." },
+            { title: "02 SwiftUI View Declarations", desc: "Building state-driven layouts, custom views, and animations." }
         ]
     },
     {
@@ -76,10 +77,11 @@ const topicsData = [
         name: "Kotlin",
         category: "Programming Languages",
         icon: "fa-solid fa-mobile-screen",
-        desc: "Modern statically typed language targeting the JVM and Android, featuring null safety and interoperability.",
+        desc: "Modern statically typed language targeting the JVM and Android, featuring null-safety integrations.",
         githubPath: "Kotlin",
         syllabus: [
-            { title: "Android Jetpack", desc: "Kotlin-based Compose layouts, MVVM structures, and Viewmodels." }
+            { title: "01 JVM Interoperability", desc: "Calling legacy Java structures, namespaces, and package setups." },
+            { title: "02 Jetpack UI Compose", desc: "Building modular Android UI elements with Kotlin declarations." }
         ]
     },
     {
@@ -87,11 +89,11 @@ const topicsData = [
         name: "Rust",
         category: "Programming Languages",
         icon: "fa-solid fa-shield-halved",
-        desc: "Systems programming language focused on memory safety, concurrency, and high runtime speed without a garbage collector.",
+        desc: "Systems programming language focused on memory safety, concurrency, and performance without garbage collectors.",
         githubPath: "Rust",
         syllabus: [
-            { title: "Ownership & Borrowing", desc: "Rules governing variable lifetimes, references, and borrow checkers." },
-            { title: "Concurrency Safety", desc: "Fearless concurrency channels, threads, and sync variables." }
+            { title: "01 Ownership & Lifetimes", desc: "Enforcing memory rules using references, borrow checking, and lifetimes." },
+            { title: "02 Concurrency Channels", desc: "Sending safe, thread-synchronized payloads across channels." }
         ]
     },
     {
@@ -102,8 +104,8 @@ const topicsData = [
         desc: "Google's open-source programming language for building simple, reliable, and efficient cloud networks.",
         githubPath: "Go",
         syllabus: [
-            { title: "Goroutines", desc: "Concurrency scheduling threads executing asynchronously." },
-            { title: "Channels", desc: "Safe, block-level synchronization messages passing between routines." }
+            { title: "01 Goroutine Schedulers", desc: "Running lightweight concurrent execution threads." },
+            { title: "02 Channel Synchronizers", desc: "Passing data blocks between routines safely to avoid race conditions." }
         ]
     },
     {
@@ -114,7 +116,90 @@ const topicsData = [
         desc: "Powerful general-purpose systems programming language featuring manual memory management and object-oriented architectures.",
         githubPath: "Cpp",
         syllabus: [
-            { title: "Smart Pointers", desc: "Modern memory handling using unique_ptr and shared_ptr structures." }
+            { title: "01 Smart Pointer Classes", desc: "Managing memory scopes using unique_ptr and shared_ptr." }
+        ]
+    },
+    {
+        id: "r",
+        name: "R",
+        category: "Programming Languages",
+        icon: "fa-solid fa-chart-line",
+        desc: "R is a software environment for statistical computing, data analysis, and graphical visualization.",
+        githubPath: "R",
+        syllabus: [
+            { title: "01 Basics & Data Frames", desc: "Vectors, matrices, factors, and tidy data frame structures." },
+            { title: "02 dplyr Data Wrangling", desc: "Filtering rows, selecting columns, mutating values, and summarizing statistics." },
+            { title: "03 ggplot2 Visualizations", desc: "Mapping aesthetic components, using geoms, and configuring themes." }
+        ]
+    },
+    {
+        id: "ruby",
+        name: "Ruby",
+        category: "Programming Languages",
+        icon: "fa-solid fa-gem",
+        desc: "A dynamic, open-source programming language focused on simplicity and developer productivity.",
+        githubPath: "Ruby",
+        syllabus: [
+            { title: "01 Object-Oriented Basics", desc: "Everything is an object, method parameters, and block structures." },
+            { title: "02 Gem Manager & Bundler", desc: "Installing libraries, packaging Gemfiles, and managing environments." },
+            { title: "03 Ruby on Rails", desc: "MVC application layout, ActiveRecord migrations, routing, and controller rules." }
+        ]
+    },
+    {
+        id: "scala",
+        name: "Scala",
+        category: "Programming Languages",
+        icon: "fa-solid fa-sliders",
+        desc: "Scala combines object-oriented and functional programming paradigms into a concise, statically typed language.",
+        githubPath: "Scala",
+        syllabus: [
+            { title: "01 Case Classes & Matching", desc: "Defining immutable records and using pattern matching control statements." },
+            { title: "02 Functional Principles", desc: "Higher-order mappings, monads, currying, and lazy variables." }
+        ]
+    },
+    {
+        id: "haskell",
+        name: "Haskell",
+        category: "Programming Languages",
+        icon: "fa-solid fa-circle-nodes",
+        desc: "An advanced, purely functional programming language featuring static typing, lazy evaluation, and type inference.",
+        githubPath: "Haskell",
+        syllabus: [
+            { title: "01 Pure Functions & IO", desc: "Eliminating side effects, lazy valuations, and using the IO Monad." }
+        ]
+    },
+    {
+        id: "julia",
+        name: "Julia",
+        category: "Programming Languages",
+        icon: "fa-solid fa-calculator",
+        desc: "A high-level, high-performance, dynamic programming language optimized for numerical analysis and computational science.",
+        githubPath: "Julia",
+        syllabus: [
+            { title: "01 Multiple Dispatch", desc: "Defining polymorphic behaviors using combinations of argument types." }
+        ]
+    },
+    {
+        id: "assembly",
+        name: "Assembly",
+        category: "Programming Languages",
+        icon: "fa-solid fa-microchip",
+        desc: "A low-level human-readable language translating directly into CPU machine code instructions.",
+        githubPath: "Assembly",
+        syllabus: [
+            { title: "01 CPU Registers", desc: "Stack pointers, accumulators, data registers, and memory lookups." },
+            { title: "02 Instruction Sets", desc: "Moving memory (MOV), arithmetic (ADD/SUB), and jumping flags (JMP/JE)." }
+        ]
+    },
+    {
+        id: "objectivec",
+        name: "Objective-C",
+        category: "Programming Languages",
+        icon: "fa-solid fa-apple-whole",
+        desc: "Legacy Smalltalk-style messaging language used historically by Apple for iOS and macOS systems.",
+        githubPath: "Objective-C",
+        syllabus: [
+            { title: "01 Bracket Messages", desc: "Sending messages to objects, category protocols, and memory controls (ARC)." }
         ]
     },
 
@@ -127,8 +212,8 @@ const topicsData = [
         desc: "Core computational patterns, optimization mechanisms, sorting networks, and complexity analyses.",
         githubPath: "Algorithms",
         syllabus: [
-            { title: "Searching & Sorting", desc: "Binary searches, QuickSort, MergeSort execution steps." },
-            { title: "Dynamic Programming", desc: "Memoization patterns, tabulation matrices, and greedy algorithms." }
+            { title: "01 Searching & Sorting", desc: "Binary searches, QuickSort, MergeSort execution steps." },
+            { title: "02 Dynamic Programming", desc: "Memoization patterns, tabulation matrices, and greedy algorithms." }
         ]
     },
     {
@@ -139,7 +224,8 @@ const topicsData = [
         desc: "Structures for organizing data efficiently in memory, including trees, graphs, lists, and arrays.",
         githubPath: "Data-Structures",
         syllabus: [
-            { title: "Non-Linear Structures", desc: "Graphs (Adjacency matrices/lists, DFS/BFS) and Trees (BST, AVL)." }
+            { title: "01 Core Structures", desc: "Array lists, linked list implementations, stacks, and queues." },
+            { title: "02 Non-Linear Structures", desc: "Graphs (Adjacency matrices/lists, DFS/BFS) and Trees (BST, AVL)." }
         ]
     },
     {
@@ -150,8 +236,8 @@ const topicsData = [
         desc: "Kernel models, CPU scheduling algorithms, virtual memory paging, and system integrations.",
         githubPath: "Operating-Systems",
         syllabus: [
-            { title: "Paging & Memory", desc: "Translating virtual addresses to physical pages via page tables." },
-            { title: "Process Contexts", desc: "Context switching execution loops between thread stacks." }
+            { title: "01 Paging & Memory", desc: "Translating virtual addresses to physical pages via page tables." },
+            { title: "02 Process Contexts", desc: "Context switching execution loops between thread stacks." }
         ]
     },
     {
@@ -162,7 +248,8 @@ const topicsData = [
         desc: "Real-time operating systems designing deterministic task schedules for embedded devices.",
         githubPath: "RTOS",
         syllabus: [
-            { title: "Priority Inversion", desc: "Understanding priority inversions and solving them using priority inheritance." }
+            { title: "01 Real-Time Tasks", desc: "Defining priority preemptive tasks, states, and scheduling clocks." },
+            { title: "02 Synchronization", desc: "Locking resources using semaphores and mutex priority inheritance." }
         ]
     },
 
@@ -175,7 +262,7 @@ const topicsData = [
         desc: "Continuous Integration/Continuous Deployment (CI/CD) pipelines, infrastructure as code, and system automations.",
         githubPath: "DevOps",
         syllabus: [
-            { title: "CI/CD Workflows", desc: "Automating testing, linting, and cloud deployments on push." }
+            { title: "01 CI/CD Workflows", desc: "Automating testing, linting, and cloud deployments on push." }
         ]
     },
     {
@@ -186,7 +273,8 @@ const topicsData = [
         desc: "Containerization platforms for packing applications and their dependencies into self-contained runtime environments.",
         githubPath: "Docker",
         syllabus: [
-            { title: "Dockerfile Designs", desc: "Multi-stage builds to optimize image footprints safely." }
+            { title: "01 Container Engine", desc: "Images, containers, network bridges, and volumes." },
+            { title: "02 Dockerfile Designs", desc: "Multi-stage builds to optimize image footprints safely." }
         ]
     },
     {
@@ -197,10 +285,32 @@ const topicsData = [
         desc: "Threat mitigations, vulnerability reviews, authentication layers, and network defenses.",
         githubPath: "Cybersecurity",
         syllabus: [
-            { title: "XSS Injections", desc: "Detecting and resolving script injection hazards on servers." },
-            { title: "SQLi Attacks", desc: "Remediating input manipulation using parameterized queries." }
+            { title: "01 XSS Injections", desc: "Detecting and resolving script injection hazards on servers." },
+            { title: "02 SQLi Attacks", desc: "Remediating input manipulation using parameterized queries." }
         ],
         codeSnippet: `import html\n\ndef secure_handler(query_param: str) -> str:\n    # HTML escape prevents XSS execution\n    sanitized_input = html.escape(query_param)\n    return f"<p>Results: {sanitized_input}</p>"`
+    },
+    {
+        id: "shellscripting",
+        name: "Shell Scripting",
+        category: "Tooling & Infra",
+        icon: "fa-solid fa-rectangle-list",
+        desc: "Automating server operations using command line interfaces (Bash, PowerShell, Zsh).",
+        githubPath: "Shell-Scripting",
+        syllabus: [
+            { title: "01 Bash Basics", desc: "Input redirection, pipelines, loops, and script execution flags." }
+        ]
+    },
+    {
+        id: "webservers",
+        name: "Web Servers",
+        category: "Tooling & Infra",
+        icon: "fa-solid fa-server",
+        desc: "Server configurations, reverse proxies, load balancing, and SSL/TLS redirections.",
+        githubPath: "Web-Servers",
+        syllabus: [
+            { title: "01 Nginx Configurations", desc: "Defining server blocks, setting up reverse proxy headers, and rate limiting." }
+        ]
     },
 
     // Hardware & Intelligent Systems
@@ -212,8 +322,8 @@ const topicsData = [
         desc: "Prototyping microcontroller environments, reading analog/digital sensors, and forwarding telemetry packets.",
         githubPath: "IoT",
         syllabus: [
-            { title: "Microcontrollers", desc: "Pin maps, analog/digital registers, SPI/I2C/UART wiring loops." },
-            { title: "Telemetry Protocols", desc: "Publishing sensor logs using MQTT QoS brokers and HTTP REST endpoints." }
+            { title: "01 Microcontrollers", desc: "Pin maps, analog/digital registers, SPI/I2C/UART wiring loops." },
+            { title: "02 Telemetry Protocols", desc: "Publishing sensor logs using MQTT QoS brokers and HTTP REST endpoints." }
         ],
         codeSnippet: `StaticJsonDocument<256> doc;\nDeserializationError err = deserializeJson(doc, payload);\nif (!err) {\n    float temp = doc["temp"];\n    Serial.println(temp);\n}`
     },
@@ -225,7 +335,7 @@ const topicsData = [
         desc: "Supervised and unsupervised models, neural networks, datasets, and regression pipelines.",
         githubPath: "Machine-Learning",
         syllabus: [
-            { title: "Linear Regression", desc: "Creating linear predictions mapping input features." }
+            { title: "01 Linear Regression", desc: "Creating linear predictions mapping input features." }
         ]
     }
 ];
@@ -238,8 +348,32 @@ const activeBreadcrumb = document.getElementById('activeBreadcrumb');
 const menuToggleBtn = document.getElementById('menuToggleBtn');
 const sidebar = document.getElementById('sidebar');
 const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+const themeToggleBtn = document.getElementById('themeToggleBtn');
 
-// 3. Render Navigation
+// 3. Theme Toggle State Management
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        document.body.classList.remove('light-mode');
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+}
+
+themeToggleBtn.addEventListener('click', () => {
+    const isLight = document.body.classList.toggle('light-mode');
+    if (isLight) {
+        localStorage.setItem('theme', 'light');
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        localStorage.setItem('theme', 'dark');
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+});
+
+// 4. Render Navigation
 function renderNav(filterText = '') {
     sidebarNav.innerHTML = '';
     
@@ -287,7 +421,7 @@ function renderNav(filterText = '') {
     }
 }
 
-// 4. Select Topic
+// 5. Select Topic
 let activeTopicId = null;
 
 function selectTopic(id) {
@@ -311,13 +445,13 @@ function selectTopic(id) {
     sidebar.classList.remove('open');
 }
 
-// 5. Render Topic Details
+// 6. Render Topic Details
 function renderTopicDetails(topic) {
     let syllabusHTML = '';
     if (topic.syllabus && topic.syllabus.length > 0) {
         syllabusHTML = `
             <div class="syllabus-section">
-                <h3 class="section-title"><i class="fa-solid fa-list-check"></i> Curriculum Modules</h3>
+                <h3 class="section-title"><i class="fa-solid fa-list-check"></i> Table of Contents (TOC)</h3>
                 <div class="timeline">
                     ${topic.syllabus.map((item, idx) => `
                         <div class="timeline-item">
@@ -365,7 +499,7 @@ function renderTopicDetails(topic) {
     `;
 }
 
-// 6. Render Landing View
+// 7. Render Landing View
 function renderLanding() {
     activeBreadcrumb.textContent = "Overview";
     activeTopicId = null;
@@ -383,7 +517,7 @@ function renderLanding() {
             <div class="stat-card">
                 <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
                 <div>
-                    <div class="stat-value">15+</div>
+                    <div class="stat-value">20+</div>
                     <div class="stat-label">Programming Languages</div>
                 </div>
             </div>
@@ -432,12 +566,12 @@ function renderLanding() {
     renderNav();
 }
 
-// 7. Search Event Listener
+// 8. Search Event Listener
 searchInput.addEventListener('input', (e) => {
     renderNav(e.target.value);
 });
 
-// 8. Mobile Sidebar Toggle Event Listeners
+// 9. Mobile Sidebar Toggle Event Listeners
 menuToggleBtn.addEventListener('click', () => {
     sidebar.classList.add('open');
 });
@@ -446,7 +580,8 @@ closeSidebarBtn.addEventListener('click', () => {
     sidebar.classList.remove('open');
 });
 
-// 9. Initial Load
+// 10. Initial Load
 document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     renderLanding();
 });
