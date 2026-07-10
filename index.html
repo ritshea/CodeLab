@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLab - Interactive Developer Workspace & Curriculum</title>
+    <meta name="description" content="Explore CodeLab - a comprehensive, interactive learning library for programming languages, algorithms, IoT, web design, and systems engineering by Ritesh Pandey.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-square-terminal"></i></span>
+                    <span class="logo-text">Code<span class="highlight">Lab</span></span>
+                </div>
+                <button class="close-sidebar" id="closeSidebarBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search stack or topic...">
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- Dynamic categories and links injected here by app.js -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/ritshea" target="_blank" class="profile-link">
+                    <img src="https://avatars.githubusercontent.com/ritshea" alt="Ritesh Pandey" class="avatar">
+                    <div class="profile-info">
+                        <span class="profile-name">Ritesh Pandey</span>
+                        <span class="profile-title">github.com/ritshea</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <button class="menu-toggle" id="menuToggleBtn"><i class="fa-solid fa-bars"></i></button>
+                <div class="header-breadcrumb">
+                    <span class="crumb-parent">Workspace</span>
+                    <i class="fa-solid fa-chevron-right crumb-separator"></i>
+                    <span class="crumb-active" id="activeBreadcrumb">Overview</span>
+                </div>
+                <div class="header-actions">
+                    <a href="https://github.com/ritshea/CodeLab" target="_blank" class="btn btn-github">
+                        <i class="fa-brands fa-github"></i> <span>View Repository</span>
+                    </a>
+                </div>
+            </header>
+
+            <div class="content-body" id="contentBody">
+                <!-- Dynamic topic dashboard cards injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
