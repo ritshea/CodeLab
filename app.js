@@ -377,6 +377,24 @@ themeToggleBtn.addEventListener('click', () => {
 function renderNav(filterText = '') {
     sidebarNav.innerHTML = '';
     
+    // Add static Overview link at the top
+    const homeSection = document.createElement('div');
+    homeSection.className = 'nav-section';
+    const homeList = document.createElement('ul');
+    homeList.className = 'nav-list';
+    const homeItem = document.createElement('li');
+    homeItem.className = `nav-item ${activeTopicId === null ? 'active' : ''}`;
+    const homeLink = document.createElement('a');
+    homeLink.className = 'nav-link';
+    homeLink.innerHTML = `<i class="fa-solid fa-house"></i> <span>Overview</span>`;
+    homeLink.addEventListener('click', () => {
+        renderLanding();
+    });
+    homeItem.appendChild(homeLink);
+    homeList.appendChild(homeItem);
+    homeSection.appendChild(homeList);
+    sidebarNav.appendChild(homeSection);
+    
     // Group topics by category
     const categories = {};
     const filtered = topicsData.filter(topic => 
@@ -584,4 +602,12 @@ closeSidebarBtn.addEventListener('click', () => {
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     renderLanding();
+    
+    // Bind click event listener on the Logo to reset to Overview page
+    const logoElement = document.querySelector('.logo');
+    if (logoElement) {
+        logoElement.addEventListener('click', () => {
+            renderLanding();
+        });
+    }
 });

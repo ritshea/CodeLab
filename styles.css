@@ -71,6 +71,10 @@ body.light-mode .btn-github:hover {
     background: rgba(15, 23, 42, 0.08);
 }
 
+body.light-mode .content-header {
+    background: rgba(248, 250, 252, 0.5);
+}
+
 .btn-theme {
     width: 42px;
     height: 42px;
@@ -114,6 +118,7 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     line-height: 1.6;
+    transition: var(--transition-smooth);
 }
 
 ::-webkit-scrollbar {
@@ -183,6 +188,8 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+    cursor: pointer;
+    user-select: none;
 }
 
 .logo-icon {
@@ -196,6 +203,7 @@ body {
     font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.5px;
+    color: var(--text-primary);
 }
 
 .logo-text .highlight {
@@ -352,6 +360,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 99;
+    transition: var(--transition-smooth);
 }
 
 .menu-toggle {
@@ -435,6 +444,7 @@ body {
     margin-bottom: 32px;
     position: relative;
     overflow: hidden;
+    transition: var(--transition-smooth);
 }
 
 .hero-card::before {
@@ -534,6 +544,7 @@ body {
     backdrop-filter: blur(20px);
     position: relative;
     overflow: hidden;
+    transition: var(--transition-smooth);
 }
 
 .topic-header {
